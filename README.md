@@ -1,212 +1,220 @@
-# AI-Powered Network Security System
+# SentinelAI — AI-Powered Network Intrusion Detection System
 
-**Real-Time ETL Pipelines, Automated MLOps Retraining, and Blockchain-Secured Logs**
+**Real-Time ETL Pipelines · Deep Learning Threat Detection · Automated MLOps Retraining · Blockchain-Secured Audit Logs**
 
-## 📋 Project Overview
 
-This project implements an integrated AI-driven, automated, and blockchain-secured network security system with real-time threat detection and immutable audit trails. It addresses the challenges of modern cybersecurity by combining machine learning, blockchain technology, and automated MLOps pipelines.
+## 📋 Overview
+
+Traditional perimeter defenses — firewalls, signature-based IDS/IPS, and antivirus — struggle to keep pace with modern, evolving cyber threats. Networks generate enormous volumes of logs, traffic traces, and alerts that are impractical to monitor manually, and conventional log systems remain vulnerable to tampering, weakening forensic investigations and compliance audits.
+
+**SentinelAI** is an integrated network intrusion detection system that combines **deep learning–based threat detection**, an **automated ETL pipeline**, **MLOps-driven continuous retraining**, and a **blockchain-secured, tamper-proof audit trail** — all surfaced through a real-time monitoring dashboard. It was built to demonstrate how AI, DevOps automation, and distributed-ledger principles can be combined into a single, cohesive security platform.
+
+---
 
 ## 🎯 Key Features
 
-- **Automated ETL Pipeline**: Extract, transform, and load network security data with blockchain logging
-- **AI-Powered Threat Detection**: Deep learning models (MLP-GRU) for anomaly detection
-- **Blockchain-Secured Audit System**: Tamper-proof logs for forensic analysis
-- **MLOps Automation**: Continuous model retraining and deployment
-- **Real-Time Monitoring Dashboard**: Streamlit-based interface for live threat analytics
+- **🔄 Automated ETL Pipeline** — Extracts, cleans, normalizes, and engineers features from firewall logs, network traffic captures, and system event logs, with every operation logged immutably.
+- **🧠 AI-Powered Threat Detection** — A hybrid **MLP-GRU** deep learning architecture combines dense feature extraction with temporal sequence modeling to classify intrusions, malware, phishing, and other anomalous network behavior.
+- **⛓️ Blockchain-Secured Audit System** — A custom proof-of-work blockchain records every ETL run, prediction, and system event as an immutable block, enabling forensic auditing and integrity verification on demand.
+- **⚙️ MLOps Automation** — Model versioning, performance monitoring, drift detection, and scheduled automatic retraining, tracked via MLflow.
+- **📊 Real-Time Monitoring Dashboard** — A Streamlit interface with live metrics, threat analytics, CSV upload for on-demand analysis, ETL pipeline controls, model performance views, and blockchain audit exploration.
+- **🔌 REST API** — A FastAPI backend exposing system functionality for integration with external tools.
 
-## 🏗️ Project Structure
+---
+
+## 🏗️ System Architecture
 
 ```
-5th-Semester-Project-/
-├── src/
-│   ├── etl/                    # ETL Pipeline Module
-│   ├── models/                 # AI/ML Models
-│   ├── blockchain/             # Blockchain Integration
-│   ├── mlops/                  # MLOps Pipeline
-│   ├── api/                    # FastAPI Backend
-│   └── dashboard/              # Streamlit Dashboard
-├── data/
-│   ├── raw/                    # Raw security datasets
-│   ├── processed/              # Processed data
-│   └── models/                 # Trained models
-├── config/                     # Configuration files
-├── tests/                      # Unit and integration tests
-├── docs/                       # Documentation
-├── scripts/                    # Utility scripts
-├── notebooks/                  # Jupyter notebooks for exploration
-└── deployment/                 # Docker & Kubernetes configs
+Raw Logs (Firewall / Traffic / System)
+            │
+            ▼
+   ┌─────────────────┐        ┌──────────────────────┐
+   │   ETL Pipeline   │──────▶│  Blockchain Logger    │  (immutable audit trail)
+   └─────────────────┘        └──────────────────────┘
+            │
+            ▼
+   ┌─────────────────┐
+   │  MLP-GRU Model   │  (threat classification)
+   └─────────────────┘
+            │
+            ▼
+   ┌─────────────────┐        ┌──────────────────────┐
+   │  MLOps Retrainer │◀──────│   Model Registry /    │
+   │ (drift detection) │       │       MLflow          │
+   └─────────────────┘        └──────────────────────┘
+            │
+            ▼
+   ┌─────────────────────────────────────────────┐
+   │  Streamlit Dashboard  /  FastAPI Backend      │
+   │  (real-time monitoring, alerts, audit views)  │
+   └─────────────────────────────────────────────┘
 ```
+
+---
 
 ## 🛠️ Technology Stack
 
-- **ETL & Processing**: Python, Pandas, Apache Airflow, Apache Spark
-- **Data Streaming**: Apache Kafka
-- **Machine Learning**: TensorFlow, PyTorch, Scikit-learn
-- **MLOps**: MLflow, DagsHub
-- **Blockchain**: Web3.py, Smart Contracts, IPFS
-- **Databases**: MongoDB, PostgreSQL
-- **Cloud**: AWS (S3, EC2)
-- **Deployment**: Docker, Kubernetes
-- **Frontend**: Streamlit, FastAPI
-- **AI Integration**: Google Gemini API
+| Layer | Technologies |
+|---|---|
+| **ETL & Processing** | Python, Pandas, NumPy |
+| **Machine Learning / AI** | TensorFlow, Scikit-learn (MLP-GRU hybrid architecture) |
+| **MLOps** | MLflow, DagsHub |
+| **Blockchain** | Custom Proof-of-Work implementation, Web3.py |
+| **Backend / API** | FastAPI, Uvicorn |
+| **Dashboard** | Streamlit, Plotly |
+| **Databases (optional)** | MongoDB, PostgreSQL |
+| **Cloud (optional)** | AWS S3, EC2 |
+| **Testing** | Pytest, pytest-cov |
+| **AI Integration** | Google Gemini API |
 
-## 📊 Datasets Used
+---
 
-1. **CIC-IDS2017**: Intrusion detection dataset
-2. **UNSW-NB15**: Network intrusion dataset
-3. **Phishing Websites Dataset**
-4. **Real-time logs**: Firewall logs, network packets, system events
+## 📊 Datasets
+
+- **CIC-IDS2017** — Canadian Institute for Cybersecurity intrusion detection dataset
+- **UNSW-NB15** — Network intrusion dataset
+- **Phishing Websites Dataset**
+- **Synthetic / simulated data** — Sample firewall, traffic, and system logs auto-generated for demo and testing purposes
+
+---
+
+## 📁 Project Structure
+
+```
+sentinelai-network-security/
+├── config/                     # YAML config + environment variable template
+├── data/
+│   ├── raw/                    # Raw security datasets (firewall, traffic, system)
+│   ├── processed/              # Cleaned, transformed data
+│   ├── models/                 # Trained model artifacts
+│   └── blockchain/             # Blockchain audit log storage
+├── docs/                       # Architecture, implementation, and quick-start docs
+├── logs/                       # Application logs (auto-generated)
+├── scripts/
+│   ├── init_database.py        # Initializes directories / optional databases
+│   └── download_datasets.py    # Generates/downloads sample datasets
+├── src/
+│   ├── api/                    # FastAPI backend
+│   ├── blockchain/             # Proof-of-work blockchain logger
+│   ├── dashboard/               # Streamlit monitoring dashboard
+│   ├── etl/                    # Extract–Transform–Load pipeline
+│   ├── mlops/                  # Automated retraining, drift detection, registry
+│   ├── models/                 # MLP-GRU threat detection model
+│   └── utils/                  # Config loading, logging utilities
+├── tests/                      # Unit and integration tests
+├── requirements.txt
+├── setup_project.sh            # One-command environment setup
+└── README.md
+```
+
+---
 
 ## 🚀 Getting Started
 
 ### Prerequisites
-
 - Python 3.10+
-- macOS (or Linux/Windows with WSL)
-- Git
-- Sufficient disk space (at least 10GB)
+- ~10 GB free disk space
+- A Google Gemini API key (optional, for AI-assisted features)
 
-### Installation
-
-1. **Clone the repository**:
+### 1. Clone and set up the environment
 ```bash
-cd /Users/omsuneri/5th-Semester-Project-
+git clone <repository-url>
+cd sentinelai-network-security
+chmod +x setup_project.sh
+./setup_project.sh
 ```
+This creates a virtual environment, installs dependencies from `requirements.txt`, and scaffolds the required data/log directories.
 
-2. **Create and activate virtual environment**:
-```bash
-python3 -m venv venv
-source venv/bin/activate  # On macOS/Linux
-```
-
-3. **Install dependencies**:
-```bash
-pip install --upgrade pip
-pip install -r requirements.txt
-```
-
-4. **Set up environment variables**:
+### 2. Configure environment variables
 ```bash
 cp config/.env.example config/.env
-# Edit config/.env with your API keys and configurations
+# then edit config/.env and add your GEMINI_API_KEY (and any DB/cloud credentials)
 ```
 
-5. **Initialize the database**:
+### 3. Initialize and seed sample data
 ```bash
+source venv/bin/activate
 python scripts/init_database.py
-```
-
-6. **Download datasets**:
-```bash
 python scripts/download_datasets.py
 ```
 
-## 🎮 Running the Project
-
-### 1. Start the ETL Pipeline
+### 4. Run the pipeline components
 ```bash
+# Process raw logs
 python src/etl/pipeline.py
+
+# Train / evaluate the threat detection model
+python src/models/threat_detector.py
+
+# Verify blockchain integrity
+python src/blockchain/blockchain_logger.py
 ```
 
-### 2. Train the AI Models
-```bash
-python src/models/train_model.py
-```
-
-### 3. Start the Blockchain Node (Development)
-```bash
-python src/blockchain/blockchain_node.py
-```
-
-### 4. Launch the Streamlit Dashboard
+### 5. Launch the dashboard
 ```bash
 streamlit run src/dashboard/app.py
 ```
+Visit **http://localhost:8501** to access the live dashboard.
 
-### 5. Start the FastAPI Backend
+### 6. (Optional) Launch the API
 ```bash
 uvicorn src.api.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
-## 🔧 Configuration
+---
 
-Edit `config/config.yaml` to customize:
-- Database connections
-- API endpoints
-- Model parameters
-- Blockchain settings
-- Alert thresholds
+## 🎮 Dashboard Walkthrough
 
-Add your API keys to `config/.env`:
-```
-GEMINI_API_KEY=your_gemini_api_key_here
-MONGODB_URI=your_mongodb_connection_string
-POSTGRES_URI=your_postgres_connection_string
-AWS_ACCESS_KEY_ID=your_aws_access_key
-AWS_SECRET_ACCESS_KEY=your_aws_secret_key
-```
+| Page | Purpose |
+|---|---|
+| **Overview** | Live system status, threat counts, blocked IPs, and recent alerts |
+| **Threat Detection** | Upload CSV network/firewall logs, preview data, and run on-demand threat analysis |
+| **ETL Pipeline** | Trigger the ETL pipeline, watch live progress, and inspect processed files |
+| **Model Performance** | Accuracy, confusion matrix, and training history for the deployed model |
+| **Blockchain Audit** | Verify chain integrity, browse audit logs, export compliance reports |
+| **System Settings** | Configure alert thresholds and system parameters |
 
-## 📈 Monitoring & Alerts
-
-Access the dashboard at: `http://localhost:8501`
-
-Features:
-- Real-time threat detection
-- Network traffic analysis
-- Model performance metrics
-- Blockchain audit logs
-- Alert management
+---
 
 ## 🧪 Testing
 
-Run all tests:
 ```bash
 pytest tests/ -v --cov=src
 ```
 
-Run specific test modules:
-```bash
-pytest tests/test_etl.py -v
-pytest tests/test_models.py -v
-pytest tests/test_blockchain.py -v
-```
+---
 
-## 📚 Documentation
+## 📈 Performance Targets
 
-Detailed documentation is available in the `docs/` folder:
-- [Architecture Overview](docs/architecture.md)
-- [ETL Pipeline Guide](docs/etl_pipeline.md)
-- [Model Training Guide](docs/model_training.md)
-- [Blockchain Integration](docs/blockchain.md)
-- [API Documentation](docs/api_reference.md)
-- [Deployment Guide](docs/deployment.md)
-
-## 🤝 Contributing
-
-This is an academic project developed by:
-- Om Santosh Suneri (UE238066)
-- Shubham Choubey (UE238101)
-- Sourav Biswas (UE238103)
-- Tanuj Ramchandani (UE238108)
-- Sehwag Meena (UE238095)
-- Yatin Kumar (UE238112)
-
-## 📄 License
-
-This project is developed as part of B.E.(IT) coursework at the University Institute of Engineering & Technology, Panjab University, Chandigarh.
-
-## 🙏 Acknowledgments
-
-- Dr. Amandeep Verma Ma'am
-- Amrit Sandhu Ma'am
-- Department of Information Technology, UIET, Panjab University
-
-## 📞 Support
-
-For issues or questions, please create an issue in the repository or contact the project team.
+| Metric | Target |
+|---|---|
+| ETL processing (1,000 records) | < 5 seconds |
+| Model accuracy | 95%+ |
+| Blockchain integrity | 100% valid |
+| Dashboard load time | < 3 seconds |
 
 ---
 
-**Project Type**: 5th Semester Project (B.E. Information Technology)  
-**Institution**: UIET, Panjab University, Chandigarh  
-**Academic Year**: 2023-2027
+## 🗺️ Roadmap
+
+- [ ] Production database integration (MongoDB / PostgreSQL)
+- [ ] Real-time streaming ingestion via Apache Kafka
+- [ ] Email / Slack alerting for high-severity threats
+- [ ] User authentication and role-based access
+- [ ] Containerized deployment (Docker / Kubernetes)
+- [ ] Cloud deployment reference architecture (AWS/Azure/GCP)
+
+---
+
+## Author
+Shubham Choubey
+
+## 📄 License
+
+This project was developed for academic purposes as part of B.E. (IT) coursework at UIET, Panjab University, Chandigarh. Please contact the authors before reuse in commercial or derivative works.
+
+---
+
+## 🙏 Acknowledgments
+
+Department of Information Technology, UIET, Panjab University — for guidance and support throughout the development of this project.

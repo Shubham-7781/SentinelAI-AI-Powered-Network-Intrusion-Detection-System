@@ -208,13 +208,3 @@ pytest tests/ -v --cov=src
 
 ## Author
 Shubham Choubey
-
-## 📄 License
-
-This project was developed for academic purposes as part of B.E. (IT) coursework at UIET, Panjab University, Chandigarh. Please contact the authors before reuse in commercial or derivative works.
-
----
-
-## 🙏 Acknowledgments
-
-Department of Information Technology, UIET, Panjab University — for guidance and support throughout the development of this project.
